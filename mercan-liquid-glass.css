@@ -1,0 +1,242 @@
+/* Mercan uyarlaması: sıcak tonlu, hafif Liquid Glass yüzeyleri. */
+:root {
+  --mercan-glass-border: rgba(255, 255, 255, .72);
+  --mercan-glass-glow: rgba(255, 255, 255, .58);
+  --mercan-glass-shadow: 0 14px 38px rgba(62, 43, 31, .09);
+}
+
+.site-header {
+  background: linear-gradient(135deg, rgba(255,255,255,.76), rgba(248,245,240,.78) 52%, rgba(237,220,207,.57));
+  border-color: rgba(255,255,255,.76);
+  box-shadow: 0 12px 34px rgba(62,43,31,.10), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.site-header .nav {
+  border-color: rgba(255,255,255,.8);
+  background: linear-gradient(135deg, rgba(255,255,255,.69), rgba(255,255,255,.38));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 5px 18px rgba(62,43,31,.04);
+}
+.site-header .nav a { transition: background .24s ease, color .24s ease, box-shadow .24s ease; }
+.site-header .nav a:hover { background: rgba(255,255,255,.66); }
+.site-header .nav a.active {
+  background: linear-gradient(145deg, #bd674d, #a94f38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 4px 12px rgba(125,57,39,.18);
+}
+.site-header .header-cta {
+  background: linear-gradient(135deg, rgba(255,255,255,.76), rgba(255,255,255,.35));
+  border-color: var(--mercan-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.88);
+}
+
+/* Hero imzası görselin üstüne binmeden, görselin alt sağında dursun. */
+.hero-scribble {
+  right: 4%;
+  bottom: -38px;
+  z-index: 1;
+}
+
+.search-field {
+  border-color: rgba(255,255,255,.88);
+  background: linear-gradient(125deg, rgba(255,255,255,.86), rgba(255,255,255,.60) 54%, rgba(239,222,209,.50));
+  box-shadow: 0 11px 30px rgba(62,43,31,.08), inset 0 1px 0 rgba(255,255,255,.96);
+}
+.search-field:focus-within {
+  border-color: rgba(174,89,63,.48);
+  background: linear-gradient(125deg, rgba(255,255,255,.96), rgba(255,255,255,.72));
+  box-shadow: 0 12px 32px rgba(174,89,63,.13), inset 0 1px 0 #fff;
+}
+.search-suggestions {
+  border-color: rgba(255,255,255,.88);
+  background: linear-gradient(145deg, rgba(255,255,255,.90), rgba(248,245,240,.84));
+  box-shadow: 0 20px 44px rgba(48,35,26,.16), inset 0 1px 0 #fff;
+}
+.search-option:hover,.search-option.is-active {
+  background: linear-gradient(110deg, rgba(174,89,63,.13), rgba(255,255,255,.62));
+}
+
+.product-card {
+  padding: 9px 9px 15px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(255,255,255,.75), rgba(255,255,255,.36) 60%, rgba(239,222,209,.28));
+  box-shadow: 0 7px 24px rgba(62,43,31,.055), inset 0 1px 0 rgba(255,255,255,.9);
+  transition: transform .32s cubic-bezier(.2,.75,.2,1), box-shadow .32s ease, border-color .32s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,.98);
+  box-shadow: 0 16px 34px rgba(62,43,31,.11), inset 0 1px 0 #fff;
+}
+.product-photo { border-radius: 12px; }
+.filter-btn {
+  transition: background .24s ease, color .24s ease, box-shadow .24s ease, transform .24s ease;
+}
+.filter-btn:hover { transform: translateY(-1px); }
+.filter-btn.active {
+  background: linear-gradient(145deg, #bd674d, #a94f38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 5px 14px rgba(125,57,39,.16);
+}
+.button-dark,.product-buy,.header-cta { position: relative; overflow: hidden; }
+.button-dark::after,.product-buy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 15%, rgba(255,255,255,.18) 48%, transparent 78%);
+  transform: translateX(-120%);
+  transition: transform .65s ease;
+}
+.button-dark:hover::after,.product-buy:hover::after { transform: translateX(120%); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background: rgba(248,245,240,.97); }
+  .site-header .nav,.search-field,.search-suggestions { background: #f8f5f0; }
+}
+@media (max-width: 600px) {
+  /* Header'ın mobil kare dış çerçevesi ve menü animasyonu styles.css'ten korunur. */
+  .site-header .nav { background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(248,245,240,.92)); }
+  .product-card { padding: 6px 6px 12px; border-radius: 15px; }
+  .product-photo { border-radius: 10px; }
+  .hero-scribble { right: 3%; bottom: -34px; font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card,.filter-btn,.site-header .nav a,.button-dark::after,.product-buy::after { transition-duration: .01ms !important; }
+}
+
+/* Night blue palette: keep the brand artwork clear and soften glass glare. */
+body.dark-mode .site-header .brand-logo,
+body.dark-mode .footer .brand-logo { mix-blend-mode: normal; opacity: 1; filter: none; }
+body.dark-mode .site-header {
+  background: linear-gradient(135deg,rgba(29,36,52,.98),rgba(22,28,42,.95) 52%,rgba(37,47,68,.96));
+  border-color: rgba(137,158,198,.25);
+  box-shadow: 0 12px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035);
+}
+body.dark-mode .site-header .nav {
+  border-color: rgba(145,165,205,.22);
+  background: linear-gradient(135deg,rgba(43,53,74,.96),rgba(33,42,61,.91));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04),0 5px 18px rgba(0,0,0,.12);
+}
+body.dark-mode .site-header .nav a { color: #d7deed; }
+body.dark-mode .site-header .nav a:hover,
+body.dark-mode .site-header .nav a:focus-visible {
+  color: #f3f6ff !important;
+  background: rgba(153,177,224,.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(174,194,235,.15) !important;
+}
+body.dark-mode .site-header .nav a.active {
+  color: #f5f7ff !important;
+  background: linear-gradient(145deg,#52678f,#3e5073) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.11),0 4px 12px rgba(0,0,0,.18) !important;
+}
+body.dark-mode .site-header .header-cta {
+  color: #e5eafa;
+  border-color: rgba(151,172,215,.32);
+  background: linear-gradient(135deg,rgba(52,64,91,.95),rgba(37,47,70,.94));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055);
+}
+body.dark-mode .site-header .header-cta:hover,
+body.dark-mode .site-header .header-cta:focus-visible {
+  color: #f6f8ff !important;
+  border-color: #8599c2 !important;
+  background: #3b4d70 !important;
+}
+body.dark-mode .search-label { color: #c0cee9; }
+body.dark-mode .site-search {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.dark-mode .search-field {
+  border-color: #46536d !important;
+  background: linear-gradient(135deg,rgba(40,49,70,.98),rgba(31,39,58,.97)) !important;
+  box-shadow: 0 11px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035) !important;
+  overflow: hidden;
+}
+body.dark-mode .search-field:focus-within {
+  border-color: #8da3d1 !important;
+  background: linear-gradient(135deg,#303c58,#27334c) !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.22),0 0 0 3px rgba(137,164,220,.14) !important;
+}
+body.dark-mode .search-field input,
+body.dark-mode .search-field input:focus {
+  color: #f0f3fc !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+body.dark-mode .search-field input::placeholder { color: #adb8cc !important; }
+body.dark-mode .search-submit,
+body.dark-mode .search-clear { color: #c6d2ed; }
+body.dark-mode .search-submit:hover,
+body.dark-mode .search-clear:hover { color: #f3f6ff; background: rgba(153,177,224,.14); }
+body.dark-mode .search-suggestions {
+  color: #eceffa;
+  border-color: #46536d !important;
+  background: linear-gradient(145deg,rgba(39,48,69,.99),rgba(30,38,56,.99)) !important;
+  box-shadow: 0 20px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+body.dark-mode .search-option { color: #edf1fb; }
+body.dark-mode .search-option:hover,
+body.dark-mode .search-option.is-active { background: rgba(153,177,224,.14) !important; }
+body.dark-mode .search-option small,
+body.dark-mode .search-empty { color: #bec8dc; }
+body.dark-mode .search-empty { border-color: #46536d; background: #252e43; }
+body.dark-mode .search-check { color: transparent; }
+body.dark-mode .search-option[aria-selected=true] .search-check { background: #7188b6; color: #f8f9ff; }
+body.dark-mode .eyebrow,
+body.dark-mode .eyebrow-line,
+body.dark-mode .product-buy,
+body.dark-mode .product-details-link,
+body.dark-mode .product-price,
+body.dark-mode .detail-price { color: #bdccec; }
+body.dark-mode .product-buy,
+body.dark-mode .lightbox-buy { background: #4b6087; color: #f5f7ff; }
+body.dark-mode .filter-btn.active { background: linear-gradient(145deg,#52678f,#3e5073); color: #f5f7ff; box-shadow: inset 0 1px 0 rgba(255,255,255,.1),0 5px 14px rgba(0,0,0,.2); }
+body.dark-mode .image-label { background: #252e43; color: #e7ebf7; }
+body.dark-mode .hero-stamp { border-color: #8599c2; color: #c8d5f0; background: rgba(37,45,65,.94); }
+body.dark-mode .closing-banner { background: linear-gradient(135deg,#202c42,#303f5d); }
+body.dark-mode .closing-banner .eyebrow,
+body.dark-mode .closing-banner h2 em { color: #d1dcf3; }
+body.dark-mode .button-dark { background: #c7d3ec; color: #20283a; }
+body.dark-mode .button-dark:hover { background: #d5def2; color: #1b2435; }
+body.dark-mode #theme-toggle:focus-within { outline-color: rgba(157,181,235,.78); }
+
+/* Improve dark-mode contrast on interior-page hero, filter and values sections. */
+body.dark-mode .page-hero {
+  color: #edf0f7;
+  background: linear-gradient(135deg,#1b2333,#202c42);
+}
+body.dark-mode .page-hero .eyebrow,
+body.dark-mode .values > .eyebrow { color: #b8c8e8; }
+body.dark-mode .page-hero h1,
+body.dark-mode .values h2,
+body.dark-mode .value-card h3 { color: #f0f2f8; }
+body.dark-mode .page-hero h1 em,
+body.dark-mode .values h2 em { color: #b9c9e6; }
+body.dark-mode .page-hero p { color: #c3ccdc; }
+body.dark-mode .catalog { background: #151923; }
+body.dark-mode .filter-btn {
+  color: #ccd4e4;
+  border-color: #46516a;
+  background: #202737;
+}
+body.dark-mode .filter-btn:hover,
+body.dark-mode .filter-btn.active {
+  color: #f5f7ff;
+  border-color: #647ba8;
+  background: linear-gradient(145deg,#52678f,#3e5073);
+}
+body.dark-mode .values {
+  color: #edf0f7;
+  background: linear-gradient(145deg,#192131,#202c42);
+}
+body.dark-mode .stacked-values .value-card,
+body.dark-mode .stacked-values .value-card:nth-child(2),
+body.dark-mode .stacked-values .value-card:nth-child(3) {
+  color: #edf0f7;
+  border-color: #3b4963;
+  background: linear-gradient(145deg,#263149,#202a3e);
+  box-shadow: 0 14px 34px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.045);
+}
+body.dark-mode .value-card > span { color: #b9c9e6; }
+body.dark-mode .value-card p { color: #c2cada; }

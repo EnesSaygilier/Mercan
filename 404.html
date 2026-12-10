@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5f0">
+  <meta name="robots" content="noindex">
+  <title>Bağlantı yok — Mercan</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mercan-liquid-glass.css">
+  <style>
+    .offline-page{min-height:100svh;display:grid;place-items:center;padding:32px 20px;text-align:center;background:radial-gradient(ellipse at 50% 15%,#efe3d7 0,transparent 55%),var(--paper)}
+    .offline-card{width:min(100%,520px);padding:clamp(30px,8vw,64px);border:1px solid #e4d8cc;background:#ffffffa8;box-shadow:0 22px 70px #49332312}
+    .offline-logo{width:104px;height:104px;object-fit:contain;margin:0 auto 25px}
+    .offline-mark{color:var(--rust);font-size:19px}
+    .offline-card h1{font-size:clamp(38px,9vw,58px);margin:13px 0}
+    .offline-card p{color:var(--muted);line-height:1.8;margin:0 auto 25px;max-width:360px}
+    .offline-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    @media(prefers-reduced-motion:no-preference){.offline-card{animation:offline-in .6s cubic-bezier(.2,.7,.2,1) both}@keyframes offline-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+  </style>
+</head>
+<body class="offline-page">
+  <main class="offline-card">
+    <img class="offline-logo" src="assets/mercan-logo.png" alt="Mercan">
+    <span class="offline-mark">✳ BAĞLANTI KURULAMADI</span>
+    <h1>Bir küçük<br><em>mola verelim.</em></h1>
+    <p>İnternet bağlantısı şu an görünmüyor. Bağlantınız gelince sayfayı yenileyip hediyelerimizi keşfetmeye devam edebilirsiniz.</p>
+    <div class="offline-actions"><button class="button button-dark" type="button" onclick="location.reload()">Yeniden dene ↻</button><a class="button button-outline" href="index.html">Ana sayfaya dön</a></div>
+  </main>
+</body>
+</html>
